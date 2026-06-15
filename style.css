@@ -1,0 +1,13 @@
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+li {
+    cursor: pointer;
+    margin: 8px 0;
+}
+
+button {
+    margin-left: 10px;
+}

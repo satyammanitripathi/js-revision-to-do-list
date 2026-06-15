@@ -1,0 +1,1 @@
+curently its just for reveison purpose after exams its for js practice oriented only will optimize in next version
