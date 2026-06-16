@@ -1,31 +1,12 @@
 let ul = document.getElementById("ul");
 let input = document.getElementById("input");
-let addBtn = document.getElementById("addBtn");
+let section = document.getElementById("section")
+let p = document.querySelector("p")
 
 
 
-
-
-
-addBtn.addEventListener("click", function() {
-    
-    if(input.value.trim() !== "") {
-        addTask();
-        input.value = "";
-    }
-    else {
-        alert("Please enter a task");
-    }
-    
-});
-
-let currentlyEditing = null;
-
-let addTask = () => {
-
-    let li = document.createElement("li");
-    let span =document.createElement("span")
-    span.textContent = input.value;
+    let addBtn = document.createElement("button");
+    addBtn.textContent= "add"
 
 
    let deleteBtn = document.createElement("button");
@@ -34,43 +15,84 @@ let addTask = () => {
 
     let editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
+    p.appendChild(addBtn)
+    p.appendChild(deleteBtn);
+    p.appendChild(editBtn);
+    
+
+let currentlyEditing = null;
+
+let addTask = () => {
+
+    let li = document.createElement("li");
+    li.textContent = input.value;
 
 
-    span.addEventListener("dblclick", function() {
-        currentlyEditing = span;
-        input.value = span.textContent
+
+
+
+    li.addEventListener("dblclick", function() {
+        currentlyEditing = li;
+        input.value = li.textContent
         console.log(currentlyEditing,"current")
 
 
     });
 
 
-    deleteBtn.addEventListener("click", function() {
-        ul.removeChild(li);
-        console.log("delete clicked");
-    });
     
-    editBtn.addEventListener("click", function() {
-        span.textContent = input.value;
-        
-        input.value = "";
-        console.log("edit clicked");
-        });
     
 
 
-    span.addEventListener("click", function() {
-        if(span.classList.contains("completed")) {
-            span.classList.remove("completed");
+    li.addEventListener("click", function() {
+        if(li.classList.contains("completed")) {
+            li.classList.remove("completed");
         }
         else {
-        span.classList.add("completed");
+        li.classList.add("completed");
         console.log("li clicked");
         }
 });
-    li.appendChild(span)
-    li.appendChild(deleteBtn);
-    li.appendChild(editBtn);
+    
     ul.appendChild(li);
 }
 
+
+addBtn.addEventListener("click", function() {
+    
+    if(input.value.trim() !== "") {
+        addTask();
+        input.value = "";
+    }
+    
+    else {
+        alert("Please enter a task");
+    }
+    
+});
+
+deleteBtn.addEventListener("click", function() {
+        
+        if(currentlyEditing === null){
+        alert("please select a task")
+    }
+    else{
+        ul.removeChild(currentlyEditing);
+        console.log("delete clicked");
+    }
+    });
+    
+    editBtn.addEventListener("click", function() {
+        
+        if(currentlyEditing === null){
+        alert("please select a task")
+    }
+    else{
+        currentlyEditing.textContent = input.value;
+        
+        input.value = "";
+        console.log("edit clicked");
+        
+    }
+        currentlyEditing = null;
+        });
